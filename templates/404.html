@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}No encontrada · VHS Market{% endblock %}
+{% block contenido %}
+<div class="panel"><h1>No encontramos lo que buscas</h1>
+<p>La página no existe o la cinta ya no está disponible.</p>
+<a class="btn btn-vhs" href="{% url 'catalogo:lista' %}">Volver al catálogo</a></div>
+{% endblock %}

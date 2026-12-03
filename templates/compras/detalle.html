@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load formato %}
+{% block titulo %}Compra #{{ compra.pk }} · VHS Market{% endblock %}
+{% block contenido %}
+<div class="panel">
+  <h1>Compra #{{ compra.pk }}</h1>
+  <p class="ayuda">{{ compra.fecha_compra|date:"d/m/Y H:i" }} · {{ compra.estado|capfirst }} · Compra simulada</p>
+  {% for g in grupos %}
+    <h3 class="mt-4">Vendedor: {{ g.vendedor.nombre_completo }}</h3>
+    <table class="table tabla"><thead><tr><th>Cinta</th><th class="text-end">Precio</th></tr></thead><tbody>
+      {% for d in g.items %}<tr><td>{{ d.nombre_cinta }}</td><td class="text-end">{{ d.precio_pagado|clp }}</td></tr>{% endfor %}
+      <tr><td class="text-end"><strong>Subtotal</strong></td><td class="text-end"><strong>{{ g.subtotal|clp }}</strong></td></tr>
+    </tbody></table>
+  {% endfor %}
+  <p class="text-end mt-3 mb-0"><span class="ayuda">Total general</span><br><span class="total">{{ compra.total|clp }}</span></p>
+</div>
+<p class="mt-3"><a href="{% url 'compras:historial' %}">← Volver al historial</a></p>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión · VHS Market{% endblock %}
+{% block contenido %}
+<div class="row justify-content-center"><div class="col-12 col-md-7 col-lg-5">
+<div class="panel">
+  <h1 class="mb-3">Iniciar sesión</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "cuentas/_form.html" %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-vhs w-100" type="submit">Entrar</button>
+  </form>
+  <hr>
+  <p class="mb-1"><a href="{% url 'cuentas:recuperar' %}">Olvidé mi contraseña</a></p>
+  <p class="mb-0">¿Primera vez aquí? <a href="{% url 'cuentas:registro' %}">Crea tu cuenta</a>.</p>
+</div></div></div>
+{% endblock %}

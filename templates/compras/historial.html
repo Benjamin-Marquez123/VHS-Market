@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load formato %}
+{% block titulo %}Historial de compra · VHS Market{% endblock %}
+{% block cabecera %}<div class="cabecera"><div class="container"><h1>Historial de compra</h1><p>Todas tus compras, con fecha y hora.</p></div></div>{% endblock %}
+{% block contenido %}
+{% include "compras/_filtro.html" %}
+{% for c in compras %}
+<div class="panel mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div><strong>Compra #{{ c.pk }}</strong> <span class="etiqueta estado-disponible">{{ c.estado|capfirst }}</span><br>
+    <span class="ayuda">{{ c.fecha_compra|date:"d/m/Y H:i" }} · {{ c.detalles.all|length }} cinta{{ c.detalles.all|length|pluralize }}</span></div>
+  <div class="text-end"><div class="total">{{ c.total|clp }}</div><a href="{% url 'compras:detalle' c.pk %}">Ver detalle</a></div>
+</div>
+{% empty %}
+<div class="panel">No hay compras en este período.</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% load formato %}
+<div class="cinta">
+  <a href="{% url 'catalogo:detalle' c.pk %}">
+    <div class="caratula">
+      {% if c.imagen %}<img src="{{ c.imagen.url }}" alt="Carátula de {{ c.nombre }}" loading="lazy">
+      {% else %}<div class="sin-caratula">Sin carátula</div>{% endif %}
+      <span class="precio">{{ c.precio|clp }}</span>
+    </div>
+    <div class="cuerpo"><h3>{{ c.nombre }}</h3>
+      {% for cat in c.categorias.all|slice:":3" %}<span class="etiqueta">{{ cat.nombre }}</span>{% endfor %}
+    </div>
+  </a>
+</div>

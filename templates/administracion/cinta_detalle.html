@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load formato %}
+{% block titulo %}{{ cinta.nombre }} · Administración{% endblock %}
+{% block contenido %}
+{% include "administracion/_menu.html" %}
+<div class="row g-4">
+  <div class="col-12 col-md-4"><div class="cinta" style="height:auto"><div class="caratula">
+    {% if cinta.imagen %}<img src="{{ cinta.imagen.url }}" alt="Carátula de {{ cinta.nombre }}">{% else %}<div class="sin-caratula">Sin carátula</div>{% endif %}
+  </div></div></div>
+  <div class="col-12 col-md-8"><div class="panel">
+    <h1>{{ cinta.nombre }}</h1>
+    <p><span class="etiqueta estado-{{ cinta.estado }}">{{ cinta.get_estado_display }}</span> <strong>{{ cinta.precio|clp }}</strong></p>
+    <p>Vendedor: {{ cinta.vendedor.nombre_completo }} ({{ cinta.vendedor.correo }})<br>
+       Publicada: {{ cinta.fecha_publicacion|date:"d/m/Y H:i" }}<br>
+       Categorías: {% for c in cinta.categorias.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</p>
+    {% if cinta.descripcion %}<p style="white-space:pre-line">{{ cinta.descripcion }}</p>{% endif %}
+    {% for r in cinta.retiros.all %}
+      <div class="alert alert-danger border-2 border-dark rounded-1">Retirada por {{ r.administrador.nombre_completo }} el {{ r.fecha_retiro|date:"d/m/Y H:i" }}.<br><strong>Motivo:</strong> {{ r.motivo }}</div>
+    {% endfor %}
+    {% if cinta.estado == "disponible" %}
+    <hr><h2>Retirar del catálogo</h2>
+    <form method="post" action="{% url 'administracion:retirar' cinta.pk %}" onsubmit="return confirm('¿Retirar esta publicación?');">{% csrf_token %}
+      <div class="mb-3"><label class="form-label" for="{{ form.motivo.id_for_label }}">Motivo (lo verá el vendedor)</label>{{ form.motivo }}</div>
+      <button class="btn btn-vhs" type="submit">Retirar publicación</button>
+    </form>
+    {% endif %}
+  </div></div>
+</div>
+{% endblock %}

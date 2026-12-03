@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo · VHS Market{% endblock %}
+{% block cabecera %}
+<div class="cabecera"><div class="container">
+  <h1>Cintas disponibles</h1>
+  <p>Compra y vende VHS entre coleccionistas y curiosos.</p>
+</div></div>
+{% endblock %}
+{% block contenido %}
+<form method="get" class="panel mb-4">
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md-4">
+      <label class="form-label" for="q">Buscar por nombre</label>
+      <input class="form-control" id="q" name="q" value="{{ q }}" placeholder="Ej.: Alien">
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="categoria">Categoría</label>
+      <select class="form-select" id="categoria" name="categoria">
+        <option value="">Todas</option>
+        {% for cat in categorias %}<option value="{{ cat.pk }}" {% if cat.pk == categoria_sel %}selected{% endif %}>{{ cat.nombre }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label" for="orden">Ordenar por</label>
+      <select class="form-select" id="orden" name="orden">
+        <option value="recientes" {% if orden == "recientes" %}selected{% endif %}>Más recientes</option>
+        <option value="precio_asc" {% if orden == "precio_asc" %}selected{% endif %}>Precio: menor a mayor</option>
+        <option value="nombre_asc" {% if orden == "nombre_asc" %}selected{% endif %}>Nombre A-Z</option>
+        <option value="nombre_desc" {% if orden == "nombre_desc" %}selected{% endif %}>Nombre Z-A</option>
+      </select>
+    </div>
+    <div class="col-6 col-md-1"><label class="form-label" for="pmin">Mín. $</label>
+      <input class="form-control" id="pmin" name="precio_min" inputmode="numeric" value="{{ precio_min|default_if_none:'' }}"></div>
+    <div class="col-6 col-md-1"><label class="form-label" for="pmax">Máx. $</label>
+      <input class="form-control" id="pmax" name="precio_max" inputmode="numeric" value="{{ precio_max|default_if_none:'' }}"></div>
+    <div class="col-12 d-flex gap-2">
+      <button class="btn btn-vhs" type="submit">Aplicar</button>
+      <a class="btn btn-contorno" href="{% url 'catalogo:lista' %}">Limpiar</a>
+    </div>
+  </div>
+</form>
+
+{% if pagina.object_list %}
+<div class="row g-4">
+  {% for c in pagina %}<div class="col-6 col-md-4 col-lg-3">{% include "catalogo/_tarjeta.html" %}</div>{% endfor %}
+</div>
+{% if pagina.has_other_pages %}
+<nav class="mt-4" aria-label="Paginación"><ul class="pagination">
+  {% if pagina.has_previous %}<li class="page-item"><a class="page-link" href="?{% if query_sin_pagina %}{{ query_sin_pagina }}&amp;{% endif %}page={{ pagina.previous_page_number }}">Anterior</a></li>{% endif %}
+  <li class="page-item disabled"><span class="page-link">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span></li>
+  {% if pagina.has_next %}<li class="page-item"><a class="page-link" href="?{% if query_sin_pagina %}{{ query_sin_pagina }}&amp;{% endif %}page={{ pagina.next_page_number }}">Siguiente</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% else %}
+<div class="panel"><p class="mb-2">No hay cintas que coincidan con tu búsqueda.</p>
+<a class="btn btn-vhs" href="{% url 'catalogo:publicar' %}">Publica la primera</a></div>
+{% endif %}
+{% endblock %}

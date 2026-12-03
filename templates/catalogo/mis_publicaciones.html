@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load formato %}
+{% block titulo %}VHS publicados · VHS Market{% endblock %}
+{% block cabecera %}<div class="cabecera"><div class="container"><h1>VHS publicados</h1><p>Tus cintas, su estado y sus ventas.</p></div></div>{% endblock %}
+{% block contenido %}
+<p><a class="btn btn-vhs" href="{% url 'catalogo:publicar' %}">Publicar una cinta</a></p>
+{% for c in cintas %}
+<div class="panel mb-3"><div class="row g-3 align-items-center">
+  <div class="col-12 col-md-7">
+    <h2 class="mb-1"><a href="{% url 'catalogo:detalle' c.pk %}">{{ c.nombre }}</a></h2>
+    <span class="etiqueta estado-{{ c.estado }}">{{ c.get_estado_display }}</span> <strong>{{ c.precio|clp }}</strong>
+    {% if c.estado == "retirada" %}
+      {% with r=c.retiros.all.0 %}{% if r %}
+        <p class="mt-2 mb-0"><strong>Motivo del retiro:</strong> {{ r.motivo }}<br><span class="ayuda">{{ r.fecha_retiro|date:"d/m/Y H:i" }}</span></p>
+      {% endif %}{% endwith %}
+    {% elif c.estado == "vendida" %}
+      {% with v=c.ventas.all.0 %}{% if v %}
+        <p class="mt-2 mb-0">Comprador: <strong>{{ v.compra.comprador.nombre_completo }}</strong><br>
+        <span class="ayuda">{{ v.compra.fecha_compra|date:"d/m/Y H:i" }} · {{ v.precio_pagado|clp }}</span></p>
+      {% endif %}{% endwith %}
+    {% endif %}
+  </div>
+  <div class="col-12 col-md-5 text-md-end">
+    {% if c.estado == "disponible" %}
+      <a class="btn btn-contorno" href="{% url 'catalogo:editar' c.pk %}">Editar</a>
+      <form class="d-inline" method="post" action="{% url 'catalogo:eliminar' c.pk %}" onsubmit="return confirm('¿Eliminar esta publicación?');">{% csrf_token %}
+        <button class="btn btn-contorno" type="submit">Eliminar</button>
+      </form>
+    {% endif %}
+  </div>
+</div></div>
+{% empty %}
+<div class="panel">Aún no has publicado cintas.</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,11 @@
+<form method="get" class="panel mb-4">
+  {{ form.non_field_errors }}
+  <div class="row g-3 align-items-end">
+    <div class="col-6 col-md-3"><label class="form-label" for="{{ form.desde.id_for_label }}">Desde</label>{{ form.desde }}{{ form.desde.errors }}</div>
+    <div class="col-6 col-md-3"><label class="form-label" for="{{ form.hasta.id_for_label }}">Hasta</label>{{ form.hasta }}{{ form.hasta.errors }}</div>
+    <div class="col-12 col-md-6 d-flex gap-2">
+      <button class="btn btn-vhs" type="submit">Filtrar</button>
+      <a class="btn btn-contorno" href="{{ request.path }}">Limpiar</a>
+    </div>
+  </div>
+</form>

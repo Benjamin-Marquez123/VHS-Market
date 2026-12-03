@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Categoría · Administración{% endblock %}
+{% block contenido %}
+{% include "administracion/_menu.html" %}
+<div class="panel" style="max-width:34rem">
+  <h1 class="mb-3">{% if categoria %}Editar categoría{% else %}Nueva categoría{% endif %}</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "cuentas/_form.html" %}
+    <button class="btn btn-vhs" type="submit">Guardar</button>
+    <a class="btn btn-contorno" href="{% url 'administracion:categorias' %}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

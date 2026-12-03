@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}{{ titulo }} · VHS Market{% endblock %}
+{% block contenido %}
+<div class="row justify-content-center"><div class="col-12 col-lg-8">
+<div class="panel">
+  <h1 class="mb-3">{{ titulo }}</h1>
+  <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="mb-3"><label class="form-label" for="id_nombre">Nombre de la cinta *</label>
+      <input class="form-control" type="text" name="nombre" id="id_nombre" maxlength="150" value="{{ form.nombre.value|default_if_none:'' }}" required>
+      {{ form.nombre.errors }}</div>
+    <div class="mb-3"><label class="form-label" for="id_precio">Precio (CLP) *</label>
+      <input class="form-control" type="number" min="1" name="precio" id="id_precio" value="{{ form.precio.value|default_if_none:'' }}" required>
+      {{ form.precio.errors }}</div>
+    <div class="mb-3"><label class="form-label" for="id_descripcion">Descripción (opcional)</label>
+      {{ form.descripcion }}{{ form.descripcion.errors }}</div>
+    <div class="mb-3 checks"><span class="form-label d-block">Categorías</span>{{ form.categorias }}{{ form.categorias.errors }}</div>
+    <div class="mb-4"><label class="form-label" for="id_imagen">Imagen de la cinta</label>
+      <input class="form-control" type="file" name="imagen" id="id_imagen" accept="image/jpeg,image/png,image/webp">
+      <div class="ayuda">JPG, PNG o WebP, máximo 3 MB.{% if cinta and cinta.imagen %} Si no eliges otra, se conserva la actual.{% endif %}</div>
+      {{ form.imagen.errors }}
+      <img id="vista-previa" class="vista-previa" alt="Vista previa de la carátula">
+    </div>
+    <button class="btn btn-vhs" type="submit">{% if cinta %}Guardar cambios{% else %}Publicar cinta{% endif %}</button>
+    <a class="btn btn-contorno" href="{% url 'catalogo:mis_publicaciones' %}">Cancelar</a>
+  </form>
+</div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/preview.js' %}"></script>{% endblock %}

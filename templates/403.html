@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Sin acceso · VHS Market{% endblock %}
+{% block contenido %}
+<div class="panel"><h1>No tienes acceso a esta página</h1>
+<p>Tu cuenta no tiene permisos para ver esta sección.</p>
+<a class="btn btn-vhs" href="{% url 'catalogo:lista' %}">Volver al catálogo</a></div>
+{% endblock %}

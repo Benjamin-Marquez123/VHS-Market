@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load formato %}
+{% block titulo %}Mis ventas · VHS Market{% endblock %}
+{% block cabecera %}<div class="cabecera"><div class="container"><h1>Mis ventas</h1><p>Cintas que vendiste, a quién y cuándo.</p></div></div>{% endblock %}
+{% block contenido %}
+{% include "compras/_filtro.html" %}
+{% if ventas %}
+<div class="table-responsive"><table class="table tabla align-middle">
+  <thead><tr><th>Cinta</th><th>Comprador</th><th>Fecha y hora</th><th class="text-end">Precio</th></tr></thead>
+  <tbody>{% for v in ventas %}
+    <tr><td>{{ v.nombre_cinta }}</td><td>{{ v.compra.comprador.nombre_completo }}</td>
+    <td>{{ v.compra.fecha_compra|date:"d/m/Y H:i" }}</td><td class="text-end">{{ v.precio_pagado|clp }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+<div class="panel text-end"><span class="ayuda">Subtotal de ventas</span><div class="total">{{ subtotal|clp }}</div></div>
+{% else %}
+<div class="panel">No hay ventas en este período.</div>
+{% endif %}
+{% endblock %}

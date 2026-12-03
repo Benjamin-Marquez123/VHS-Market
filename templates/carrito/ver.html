@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load formato %}
+{% block titulo %}Carrito · VHS Market{% endblock %}
+{% block cabecera %}<div class="cabecera"><div class="container"><h1>Tu carrito</h1><p>Revisa tus cintas antes de confirmar la compra simulada.</p></div></div>{% endblock %}
+{% block contenido %}
+{% if items %}
+<div class="table-responsive"><table class="table tabla align-middle">
+  <thead><tr><th>Cinta</th><th>Vendedor</th><th class="text-end">Precio</th><th></th></tr></thead>
+  <tbody>
+  {% for it in items %}
+    <tr class="{% if not it.disponible %}no-disponible{% endif %}">
+      <td><a href="{% url 'catalogo:detalle' it.cinta.pk %}">{{ it.cinta.nombre }}</a>
+          {% if not it.disponible %}<span class="etiqueta estado-retirada">Ya no está disponible</span>{% endif %}</td>
+      <td>{{ it.cinta.vendedor.nombre_completo }}</td>
+      <td class="text-end">{{ it.cinta.precio|clp }}</td>
+      <td class="text-end"><form method="post" action="{% url 'carrito:quitar' it.cinta.pk %}">{% csrf_token %}
+        <button class="btn btn-contorno btn-sm" type="submit">Quitar</button></form></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+<div class="panel d-flex flex-wrap justify-content-between align-items-center gap-3">
+  <div><span class="ayuda">Total</span><div class="total">{{ total|clp }}</div></div>
+  {% if hay_disponibles %}
+  <form method="post" action="{% url 'compras:confirmar' %}">{% csrf_token %}
+    <button class="btn btn-vhs btn-lg" type="submit">Confirmar compra simulada</button></form>
+  {% endif %}
+</div>
+{% if hay_no_disponibles %}<p class="ayuda mt-2">Quita las cintas que ya no están disponibles para poder comprar el resto.</p>{% endif %}
+{% else %}
+<div class="panel"><p class="mb-2">Tu carrito está vacío.</p><a class="btn btn-vhs" href="{% url 'catalogo:lista' %}">Explorar el catálogo</a></div>
+{% endif %}
+{% endblock %}

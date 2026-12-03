@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load formato %}
+{% block titulo %}{{ cinta.nombre }} · VHS Market{% endblock %}
+{% block contenido %}
+<div class="row g-4">
+  <div class="col-12 col-md-5">
+    <div class="cinta" style="height:auto"><div class="caratula">
+      {% if cinta.imagen %}<img src="{{ cinta.imagen.url }}" alt="Carátula de {{ cinta.nombre }}">
+      {% else %}<div class="sin-caratula">Sin carátula</div>{% endif %}
+    </div></div>
+  </div>
+  <div class="col-12 col-md-7">
+    <div class="panel">
+      <h1>{{ cinta.nombre }}</h1>
+      <p class="total mb-2">{{ cinta.precio|clp }}</p>
+      <p><span class="etiqueta estado-{{ cinta.estado }}">{{ cinta.get_estado_display }}</span>
+         {% for cat in cinta.categorias.all %}<span class="etiqueta">{{ cat.nombre }}</span>{% endfor %}</p>
+      {% if cinta.descripcion %}<p style="white-space:pre-line">{{ cinta.descripcion }}</p>{% else %}<p class="ayuda">El vendedor no agregó descripción.</p>{% endif %}
+      <p class="mb-4"><strong>Vendedor:</strong> {{ cinta.vendedor.nombre_completo }}</p>
+
+      {% if cinta.disponible %}
+        {% if not user.is_authenticated %}
+          <a class="btn btn-vhs btn-lg" href="{% url 'cuentas:login' %}?next={{ request.path|urlencode }}">Añadir al carrito</a>
+          <p class="ayuda mt-2">Inicia sesión para comprar. ¿No tienes cuenta? <a href="{% url 'cuentas:registro' %}">Regístrate</a>.</p>
+        {% elif user.es_admin %}
+          <a class="btn btn-contorno" href="{% url 'administracion:cinta_detalle' cinta.pk %}">Ver en administración</a>
+        {% elif es_dueno %}
+          <a class="btn btn-contorno" href="{% url 'catalogo:editar' cinta.pk %}">Editar publicación</a>
+        {% elif en_carrito %}
+          <a class="btn btn-contorno btn-lg" href="{% url 'carrito:ver' %}">Ya está en tu carrito · Ver carrito</a>
+        {% else %}
+          <form method="post" action="{% url 'carrito:agregar' cinta.pk %}">{% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button class="btn btn-vhs btn-lg" type="submit">Añadir al carrito</button>
+          </form>
+        {% endif %}
+      {% else %}
+        <div class="alert alert-secondary border-2 border-dark rounded-1 mb-0">Esta cinta ya no está en el catálogo.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

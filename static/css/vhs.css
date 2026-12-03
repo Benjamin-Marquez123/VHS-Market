@@ -1,0 +1,80 @@
+:root {
+  --tape: #15162b;
+  --paper: #eef0f5;
+  --label: #ffffff;
+  --track: #e5334b;
+  --sticker: #ffd23f;
+  --ok: #138a7f;
+  --muted: #5d6178;
+  --line: #d5d8e3;
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--tape);
+  --bs-body-font-family: "Work Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-link-color: #b3182f;
+  --bs-link-hover-color: #82101f;
+}
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+h1, h2, h3, .marca { font-family: "Bowlby One", Impact, "Arial Black", sans-serif; font-weight: 400; letter-spacing: .01em; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+:focus-visible { outline: 3px solid var(--track); outline-offset: 2px; }
+
+/* Barra superior: el mostrador del videoclub */
+.barra { background: var(--tape); border-bottom: 5px solid var(--track); }
+.barra .marca { color: var(--sticker); font-size: 1.35rem; text-decoration: none; }
+.barra .nav-link, .barra .btn-link { color: #e8e9f4; }
+.barra .nav-link:hover, .barra .btn-link:hover { color: var(--sticker); }
+.barra .badge-carrito { background: var(--track); color: #fff; }
+
+/* Cabecera de página con ruido de seguimiento (tracking) */
+.cabecera {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 2px, transparent 2px 6px),
+    linear-gradient(90deg, var(--tape), #25285a);
+  color: #fff; padding: 1.6rem 0; margin-bottom: 1.5rem;
+}
+.cabecera h1 { margin: 0; }
+.cabecera p { margin: .3rem 0 0; color: #c9cbe0; }
+
+/* Tarjeta con forma de carátula VHS */
+.cinta { background: var(--label); border: 2px solid var(--tape); border-radius: 4px; height: 100%;
+  display: flex; flex-direction: column; box-shadow: 4px 4px 0 var(--tape); }
+.cinta:hover { box-shadow: 6px 6px 0 var(--track); }
+.cinta a { color: inherit; text-decoration: none; }
+.caratula { position: relative; aspect-ratio: 3 / 4; background: var(--tape); overflow: hidden; border-bottom: 2px solid var(--tape); }
+.caratula img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sin-caratula { display: flex; align-items: center; justify-content: center; height: 100%;
+  color: #8b8fb5; font-family: "Bowlby One", Impact, sans-serif; text-align: center; padding: 1rem;
+  background: repeating-linear-gradient(0deg, #1d1f3d 0 3px, #15162b 3px 7px); }
+.precio { position: absolute; left: .6rem; bottom: .6rem; background: var(--sticker); color: var(--tape);
+  font-weight: 800; padding: .25rem .6rem; border: 2px solid var(--tape); transform: rotate(-3deg); }
+.cinta .cuerpo { padding: .75rem .9rem 1rem; }
+.cinta h3 { font-size: 1rem; margin: 0 0 .25rem; line-height: 1.25; }
+
+.etiqueta { display: inline-block; font-size: .8rem; padding: .1rem .55rem; border: 1.5px solid var(--tape);
+  border-radius: 2px; background: var(--label); margin: 0 .25rem .25rem 0; }
+.estado-disponible { background: #cdeee9; }
+.estado-vendida { background: var(--sticker); }
+.estado-retirada { background: #f7c4cb; }
+
+/* Superficies y formularios */
+.panel { background: var(--label); border: 2px solid var(--tape); border-radius: 4px; padding: 1.25rem; }
+.btn-vhs { background: #c4243b; color: #fff; border: 2px solid var(--tape); font-weight: 600; border-radius: 3px; box-shadow: 3px 3px 0 var(--tape); }
+.btn-vhs:hover { background: #a51d31; color: #fff; }
+.btn-vhs:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--tape); }
+.btn-contorno { background: var(--label); color: var(--tape); border: 2px solid var(--tape); font-weight: 600; border-radius: 3px; }
+.btn-contorno:hover { background: var(--sticker); color: var(--tape); }
+.form-control, .form-select { border: 2px solid var(--tape); border-radius: 3px; }
+.form-label { font-weight: 600; }
+.ayuda { color: var(--muted); font-size: .875rem; }
+table.tabla { background: var(--label); border: 2px solid var(--tape); }
+table.tabla th { background: var(--tape); color: #fff; font-weight: 600; }
+.checks ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: 0; }
+.errorlist { color: #b3182f; list-style: none; padding: 0; margin: .25rem 0 0; font-size: .9rem; }
+.vista-previa { max-width: 220px; border: 2px solid var(--tape); display: none; margin-top: .5rem; }
+footer { background: var(--tape); color: #aeb1cf; font-size: .875rem; padding: 1rem 0; margin-top: 3rem; }
+.total { font-family: "Bowlby One", Impact, sans-serif; font-size: 1.6rem; }
+.no-disponible { opacity: .55; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

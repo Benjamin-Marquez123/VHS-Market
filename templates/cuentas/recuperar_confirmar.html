@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Nueva contraseña · VHS Market{% endblock %}
+{% block contenido %}
+<div class="row justify-content-center"><div class="col-12 col-md-7 col-lg-5">
+<div class="panel">
+  <h1 class="mb-3">Elige una nueva contraseña</h1>
+  <form method="post" novalidate>{% csrf_token %}
+    {% include "cuentas/_form.html" %}
+    <p class="ayuda">Mínimo 8 caracteres, con una mayúscula y un símbolo.</p>
+    <button class="btn btn-vhs w-100" type="submit">Guardar contraseña</button>
+  </form>
+</div></div></div>
+{% endblock %}

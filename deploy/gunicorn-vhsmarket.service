@@ -1,0 +1,21 @@
+[Unit]
+Description=Gunicorn - VHS Market (web-14)
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/vhsmarket/app
+EnvironmentFile=/etc/vhsmarket.env
+RuntimeDirectory=vhsmarket
+ExecStart=/var/www/vhsmarket/venv/bin/gunicorn --workers 3 --timeout 30 \
+          --bind unix:/run/vhsmarket/gunicorn.sock config.wsgi:application
+Restart=on-failure
+# Endurecimiento básico del servicio
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/www/vhsmarket/media
+
+[Install]
+WantedBy=multi-user.target

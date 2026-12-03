@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block titulo %}Enlace no válido · VHS Market{% endblock %}
+{% block contenido %}
+<div class="panel"><h1>Este enlace ya no sirve</h1>
+<p>El enlace venció o ya se usó. Los enlaces de recuperación funcionan una sola vez y duran poco tiempo.</p>
+<a class="btn btn-vhs" href="{% url 'cuentas:recuperar' %}">Pedir un enlace nuevo</a></div>
+{% endblock %}

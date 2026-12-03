@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Usuarios · Administración{% endblock %}
+{% block cabecera %}<div class="cabecera"><div class="container"><h1>Usuarios</h1><p>Información general. Las contraseñas nunca se muestran.</p></div></div>{% endblock %}
+{% block contenido %}
+{% include "administracion/_menu.html" %}
+<div class="table-responsive"><table class="table tabla align-middle">
+  <thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th>Registro</th><th>Publicadas</th><th>Compras</th></tr></thead>
+  <tbody>{% for u in usuarios %}
+    <tr><td>{{ u.nombre_completo }}</td><td>{{ u.correo }}</td><td>{{ u.get_rol_display }}</td>
+    <td>{{ u.fecha_registro|date:"d/m/Y" }}</td><td>{{ u.n_publicadas }}</td><td>{{ u.n_compras }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% endblock %}

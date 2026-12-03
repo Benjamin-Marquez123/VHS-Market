@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Categorías · Administración{% endblock %}
+{% block cabecera %}<div class="cabecera"><div class="container"><h1>Categorías</h1><p>Las categorías desactivadas no se pueden elegir en publicaciones nuevas.</p></div></div>{% endblock %}
+{% block contenido %}
+{% include "administracion/_menu.html" %}
+<p><a class="btn btn-vhs" href="{% url 'administracion:categoria_nueva' %}">Nueva categoría</a></p>
+<div class="table-responsive"><table class="table tabla align-middle">
+  <thead><tr><th>Nombre</th><th>Cintas</th><th>Estado</th><th></th></tr></thead>
+  <tbody>{% for c in categorias %}
+    <tr><td>{{ c.nombre }}</td><td>{{ c.n }}</td>
+    <td>{% if c.activa %}<span class="etiqueta estado-disponible">Activa</span>{% else %}<span class="etiqueta estado-retirada">Desactivada</span>{% endif %}</td>
+    <td class="text-end"><a class="btn btn-contorno btn-sm" href="{% url 'administracion:categoria_editar' c.pk %}">Editar</a>
+      <form class="d-inline" method="post" action="{% url 'administracion:categoria_alternar' c.pk %}">{% csrf_token %}
+        <button class="btn btn-contorno btn-sm" type="submit">{% if c.activa %}Desactivar{% else %}Activar{% endif %}</button></form></td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% endblock %}

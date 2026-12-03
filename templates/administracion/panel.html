@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Administración · VHS Market{% endblock %}
+{% block cabecera %}<div class="cabecera"><div class="container"><h1>Administración</h1><p>Supervisión y moderación de la plataforma.</p></div></div>{% endblock %}
+{% block contenido %}
+{% include "administracion/_menu.html" %}
+<div class="row g-3">
+  <div class="col-6 col-md-3"><div class="panel"><div class="ayuda">Usuarios</div><div class="total">{{ usuarios }}</div></div></div>
+  {% for etiqueta, n in por_estado.items %}
+  <div class="col-6 col-md-3"><div class="panel"><div class="ayuda">{{ etiqueta }}</div><div class="total">{{ n }}</div></div></div>
+  {% endfor %}
+  <div class="col-6 col-md-3"><div class="panel"><div class="ayuda">Retiros</div><div class="total">{{ retiros }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="panel"><div class="ayuda">Categorías</div><div class="total">{{ categorias }}</div></div></div>
+</div>
+{% endblock %}
