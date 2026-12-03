@@ -13,6 +13,10 @@ Proyecto integrador TI3062 · Aplicación del caso (NN = 14) · Autor: Benjamin 
 - Historial de compras (con filtro por fechas) y de ventas, con comprador/vendedor, fecha y hora.
 - Panel de administración: retirar publicaciones con motivo, ver usuarios, gestionar categorías.
 
+## Música y sonido
+Tema synthwave con fondo animado, transiciones y efectos suaves. Los botones de sonido (abajo a la derecha) arrancan apagados.
+Para usar una canción propia, copia `musica.mp3` en `static/audio/` (ver `static/audio/LEEME.txt`); si no existe se usa un loop sintetizado.
+
 ## Desarrollo local
 ```bash
 python3 -m venv venv && source venv/bin/activate

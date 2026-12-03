@@ -15,7 +15,7 @@
        Categorías: {% for c in cinta.categorias.all %}{{ c.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</p>
     {% if cinta.descripcion %}<p style="white-space:pre-line">{{ cinta.descripcion }}</p>{% endif %}
     {% for r in cinta.retiros.all %}
-      <div class="alert alert-danger border-2 border-dark rounded-1">Retirada por {{ r.administrador.nombre_completo }} el {{ r.fecha_retiro|date:"d/m/Y H:i" }}.<br><strong>Motivo:</strong> {{ r.motivo }}</div>
+      <div class="alert alert-danger rounded-1">Retirada por {{ r.administrador.nombre_completo }} el {{ r.fecha_retiro|date:"d/m/Y H:i" }}.<br><strong>Motivo:</strong> {{ r.motivo }}</div>
     {% endfor %}
     {% if cinta.estado == "disponible" %}
     <hr><h2>Retirar del catálogo</h2>

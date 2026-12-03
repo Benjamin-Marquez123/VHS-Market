@@ -1,0 +1,5 @@
+Para usar tu propia canción de fondo, copia aquí un archivo llamado:  musica.mp3
+(recomendado: menos de 10 MB; por ejemplo 128 kbps).
+Si el archivo no existe, la página usa un loop synthwave sintetizado.
+Después de subirlo a GitHub, en web-14 ejecuta:  sudo vhs-manage collectstatic --noinput
+y  sudo chmod -R a+rX /var/www/vhsmarket/static
